@@ -1,0 +1,242 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/semanticModel/copilot/schema/1.0.0/schema.json",
+  "tables": [
+    {
+      "name": "Promotions",
+      "visibility": "Visible",
+      "columns": [
+        {
+          "name": "Promotion",
+          "visibility": "Visible",
+          "synonyms": [
+            "promotion ID",
+            "event ID",
+            "promo"
+          ]
+        },
+        {
+          "name": "Store",
+          "visibility": "Visible"
+        },
+        {
+          "name": "Featured SKU",
+          "visibility": "Visible",
+          "synonyms": [
+            "promoted item",
+            "featured product"
+          ]
+        },
+        {
+          "name": "Category",
+          "visibility": "Visible"
+        },
+        {
+          "name": "Display Week",
+          "visibility": "Visible",
+          "synonyms": [
+            "promo week",
+            "event week"
+          ]
+        },
+        {
+          "name": "Controls",
+          "visibility": "Visible"
+        },
+        {
+          "name": "Assessment",
+          "visibility": "Visible"
+        },
+        {
+          "name": "Overlapping Event",
+          "visibility": "Visible"
+        },
+        {
+          "name": "during_sku_lift_usd",
+          "visibility": "Hidden"
+        },
+        {
+          "name": "during_other_lift_usd",
+          "visibility": "Hidden"
+        },
+        {
+          "name": "during_category_lift_usd",
+          "visibility": "Hidden"
+        },
+        {
+          "name": "after_category_lift_usd",
+          "visibility": "Hidden"
+        },
+        {
+          "name": "net_category_lift_usd",
+          "visibility": "Hidden"
+        },
+        {
+          "name": "min_net_lift_usd",
+          "visibility": "Hidden"
+        },
+        {
+          "name": "max_net_lift_usd",
+          "visibility": "Hidden"
+        }
+      ],
+      "measures": [
+        {
+          "name": "Promotions Analyzed",
+          "visibility": "Visible"
+        },
+        {
+          "name": "Positive Events",
+          "visibility": "Visible",
+          "synonyms": [
+            "robustly positive promotions"
+          ]
+        },
+        {
+          "name": "Negative Events",
+          "visibility": "Visible"
+        },
+        {
+          "name": "Sensitive Events",
+          "visibility": "Visible"
+        },
+        {
+          "name": "Featured SKU Lift",
+          "visibility": "Visible"
+        },
+        {
+          "name": "Other Products Lift",
+          "visibility": "Visible"
+        },
+        {
+          "name": "Display Week Lift",
+          "visibility": "Visible"
+        },
+        {
+          "name": "After Lift",
+          "visibility": "Visible",
+          "synonyms": [
+            "post-promotion lift",
+            "post-promo dip"
+          ]
+        },
+        {
+          "name": "Net Category Lift",
+          "visibility": "Visible",
+          "synonyms": [
+            "net lift",
+            "three-week category lift"
+          ]
+        },
+        {
+          "name": "Lowest Control Check",
+          "visibility": "Visible"
+        },
+        {
+          "name": "Highest Control Check",
+          "visibility": "Visible"
+        },
+        {
+          "name": "Events with Display Week Gain",
+          "visibility": "Visible"
+        },
+        {
+          "name": "Display Gains Fully Offset",
+          "visibility": "Visible",
+          "synonyms": [
+            "fully offset display gains"
+          ]
+        },
+        {
+          "name": "SKU Gains with Other Products Down",
+          "visibility": "Visible",
+          "synonyms": [
+            "possible product substitution events"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Weekly Sales",
+      "visibility": "Visible",
+      "columns": [
+        {
+          "name": "Promotion Key",
+          "visibility": "Hidden"
+        },
+        {
+          "name": "Week",
+          "visibility": "Visible"
+        },
+        {
+          "name": "Phase",
+          "visibility": "Visible",
+          "synonyms": [
+            "promotion phase"
+          ]
+        },
+        {
+          "name": "Phase Order",
+          "visibility": "Hidden"
+        },
+        {
+          "name": "actual_category_usd",
+          "visibility": "Hidden"
+        },
+        {
+          "name": "expected_category_usd",
+          "visibility": "Hidden"
+        },
+        {
+          "name": "sku_lift_usd",
+          "visibility": "Hidden"
+        },
+        {
+          "name": "other_lift_usd",
+          "visibility": "Hidden"
+        },
+        {
+          "name": "category_lift_usd",
+          "visibility": "Hidden"
+        }
+      ],
+      "measures": [
+        {
+          "name": "Actual",
+          "visibility": "Visible",
+          "synonyms": [
+            "actual category sales",
+            "observed category sales"
+          ]
+        },
+        {
+          "name": "Expected",
+          "visibility": "Visible",
+          "synonyms": [
+            "expected category sales",
+            "matched-store baseline"
+          ]
+        },
+        {
+          "name": "Weekly SKU Lift",
+          "visibility": "Visible"
+        },
+        {
+          "name": "Weekly Other Lift",
+          "visibility": "Visible"
+        },
+        {
+          "name": "Weekly Category Lift",
+          "visibility": "Visible"
+        },
+        {
+          "name": "Actual per Week",
+          "visibility": "Visible"
+        },
+        {
+          "name": "Expected per Week",
+          "visibility": "Visible"
+        }
+      ]
+    }
+  ]
+}

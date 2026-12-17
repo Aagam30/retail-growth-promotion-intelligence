@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/semanticModel/copilot/examplePrompts/1.0.0/schema.json",
+  "prompts": [
+    "How many promotions were analyzed by category?",
+    "How many display-week gains were fully offset in the next two weeks?",
+    "For promotion 429:1034686:34, did the display-week category gain hold after the promotion?",
+    "Show actual versus expected category sales by week and phase for promotion 429:1034686:34.",
+    "How many events had a featured SKU gain while other products in its category declined?"
+  ]
+}

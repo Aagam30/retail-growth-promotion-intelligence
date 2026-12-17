@@ -1,0 +1,382 @@
+{
+  "name": "Retail Growth and Promotion Intelligence",
+  "compatibilityLevel": 1604,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "CsvFolder",
+        "kind": "m",
+        "expression": "\"C:\\RetailPromotionData\\processed\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ],
+    "tables": [
+      {
+        "name": "Promotions",
+        "columns": [
+          {
+            "name": "Promotion",
+            "sourceColumn": "event_id",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Store",
+            "sourceColumn": "store_id",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Featured SKU",
+            "sourceColumn": "product_id",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Category",
+            "sourceColumn": "product_category",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Display Week",
+            "sourceColumn": "event_week",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "Controls",
+            "sourceColumn": "control_count",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "Assessment",
+            "sourceColumn": "net_lift_assessment",
+            "dataType": "string",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Overlapping Event",
+            "sourceColumn": "overlaps_another_event",
+            "dataType": "boolean",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "during_sku_lift_usd",
+            "sourceColumn": "during_sku_lift_usd",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "+\"$\"#,0.00;-\"$\"#,0.00;\"$\"0.00"
+          },
+          {
+            "name": "during_other_lift_usd",
+            "sourceColumn": "during_other_lift_usd",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "+\"$\"#,0.00;-\"$\"#,0.00;\"$\"0.00"
+          },
+          {
+            "name": "during_category_lift_usd",
+            "sourceColumn": "during_category_lift_usd",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "+\"$\"#,0.00;-\"$\"#,0.00;\"$\"0.00"
+          },
+          {
+            "name": "after_category_lift_usd",
+            "sourceColumn": "after_category_lift_usd",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "+\"$\"#,0.00;-\"$\"#,0.00;\"$\"0.00"
+          },
+          {
+            "name": "net_category_lift_usd",
+            "sourceColumn": "net_category_lift_usd",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "+\"$\"#,0.00;-\"$\"#,0.00;\"$\"0.00"
+          },
+          {
+            "name": "min_net_lift_usd",
+            "sourceColumn": "min_net_lift_usd",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "+\"$\"#,0.00;-\"$\"#,0.00;\"$\"0.00"
+          },
+          {
+            "name": "max_net_lift_usd",
+            "sourceColumn": "max_net_lift_usd",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "+\"$\"#,0.00;-\"$\"#,0.00;\"$\"0.00"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Promotions Analyzed",
+            "expression": "COALESCE(COUNTROWS(Promotions), 0)",
+            "formatString": "0",
+            "description": "Number of screened display events in the current filters."
+          },
+          {
+            "name": "Positive Events",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(Promotions), KEEPFILTERS(Promotions[Assessment] = \"Positive across controls\")), 0)",
+            "formatString": "0",
+            "description": "Count of promotion events classified as \"Positive across controls\" by the leave-one-store-out checks."
+          },
+          {
+            "name": "Negative Events",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(Promotions), KEEPFILTERS(Promotions[Assessment] = \"Negative across controls\")), 0)",
+            "formatString": "0",
+            "description": "Count of promotion events classified as \"Negative across controls\" by the leave-one-store-out checks."
+          },
+          {
+            "name": "Sensitive Events",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(Promotions), KEEPFILTERS(Promotions[Assessment] = \"Sensitive to controls\")), 0)",
+            "formatString": "0",
+            "description": "Count of promotion events classified as \"Sensitive to controls\" by the leave-one-store-out checks."
+          },
+          {
+            "name": "Featured SKU Lift",
+            "expression": "IF(HASONEVALUE(Promotions[Promotion]), SELECTEDVALUE(Promotions[during_sku_lift_usd]))",
+            "formatString": "+\"$\"#,0.00;-\"$\"#,0.00;\"$\"0.00",
+            "description": "Actual minus expected sales of the featured SKU in the display week. Returns a value only for a single promotion."
+          },
+          {
+            "name": "Other Products Lift",
+            "expression": "IF(HASONEVALUE(Promotions[Promotion]), SELECTEDVALUE(Promotions[during_other_lift_usd]))",
+            "formatString": "+\"$\"#,0.00;-\"$\"#,0.00;\"$\"0.00",
+            "description": "Actual minus expected sales of the remaining category products in the display week. Returns a value only for a single promotion."
+          },
+          {
+            "name": "Display Week Lift",
+            "expression": "IF(HASONEVALUE(Promotions[Promotion]), SELECTEDVALUE(Promotions[during_category_lift_usd]))",
+            "formatString": "+\"$\"#,0.00;-\"$\"#,0.00;\"$\"0.00",
+            "description": "Actual minus expected total category sales in the display week. Returns a value only for a single promotion."
+          },
+          {
+            "name": "After Lift",
+            "expression": "IF(HASONEVALUE(Promotions[Promotion]), SELECTEDVALUE(Promotions[after_category_lift_usd]))",
+            "formatString": "+\"$\"#,0.00;-\"$\"#,0.00;\"$\"0.00",
+            "description": "Actual minus expected total category sales across both weeks after the display. Returns a value only for a single promotion."
+          },
+          {
+            "name": "Net Category Lift",
+            "expression": "IF(HASONEVALUE(Promotions[Promotion]), SELECTEDVALUE(Promotions[net_category_lift_usd]))",
+            "formatString": "+\"$\"#,0.00;-\"$\"#,0.00;\"$\"0.00",
+            "description": "Total category lift across the display week and both following weeks, in USD. Returns a value only for a single promotion."
+          },
+          {
+            "name": "Lowest Control Check",
+            "expression": "IF(HASONEVALUE(Promotions[Promotion]), SELECTEDVALUE(Promotions[min_net_lift_usd]))",
+            "formatString": "+\"$\"#,0.00;-\"$\"#,0.00;\"$\"0.00",
+            "description": "Lowest net category lift after excluding one comparison store at a time. Returns a value only for a single promotion."
+          },
+          {
+            "name": "Highest Control Check",
+            "expression": "IF(HASONEVALUE(Promotions[Promotion]), SELECTEDVALUE(Promotions[max_net_lift_usd]))",
+            "formatString": "+\"$\"#,0.00;-\"$\"#,0.00;\"$\"0.00",
+            "description": "Highest net category lift after excluding one comparison store at a time. Returns a value only for a single promotion."
+          },
+          {
+            "name": "Events with Display Week Gain",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(Promotions), KEEPFILTERS(Promotions[during_category_lift_usd] > 0)), 0)",
+            "formatString": "0",
+            "description": "Count of events with positive category lift in the display week."
+          },
+          {
+            "name": "Display Gains Fully Offset",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(Promotions), KEEPFILTERS(Promotions[during_category_lift_usd] > 0), KEEPFILTERS(Promotions[net_category_lift_usd] <= 0)), 0)",
+            "formatString": "0",
+            "description": "Count of positive display-week category gains fully offset within the following two weeks."
+          },
+          {
+            "name": "SKU Gains with Other Products Down",
+            "expression": "COALESCE(CALCULATE(COUNTROWS(Promotions), KEEPFILTERS(Promotions[during_sku_lift_usd] > 0), KEEPFILTERS(Promotions[during_other_lift_usd] < 0)), 0)",
+            "formatString": "0",
+            "description": "Count of events with positive featured SKU lift and negative rest-of-category lift in the display week."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Promotions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\promotion_events.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"event_id\", type text}, {\"store_id\", type text}, {\"product_id\", type text}, {\"product_category\", type text}, {\"event_week\", Int64.Type}, {\"control_count\", Int64.Type}, {\"net_lift_assessment\", type text}, {\"overlaps_another_event\", type logical}, {\"during_sku_lift_usd\", type number}, {\"during_other_lift_usd\", type number}, {\"during_category_lift_usd\", type number}, {\"after_category_lift_usd\", type number}, {\"net_category_lift_usd\", type number}, {\"min_net_lift_usd\", type number}, {\"max_net_lift_usd\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "description": "One row per screened display event. Promotion identifies store, featured SKU and display week."
+      },
+      {
+        "name": "Weekly Sales",
+        "columns": [
+          {
+            "name": "Promotion Key",
+            "sourceColumn": "event_id",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Week",
+            "sourceColumn": "week",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "Phase",
+            "sourceColumn": "phase",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "sortByColumn": "Phase Order"
+          },
+          {
+            "name": "Phase Order",
+            "sourceColumn": "phase_order",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "0"
+          },
+          {
+            "name": "actual_category_usd",
+            "sourceColumn": "actual_category_usd",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00"
+          },
+          {
+            "name": "expected_category_usd",
+            "sourceColumn": "expected_category_usd",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00"
+          },
+          {
+            "name": "sku_lift_usd",
+            "sourceColumn": "sku_lift_usd",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "+\"$\"#,0.00;-\"$\"#,0.00;\"$\"0.00"
+          },
+          {
+            "name": "other_lift_usd",
+            "sourceColumn": "other_lift_usd",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "+\"$\"#,0.00;-\"$\"#,0.00;\"$\"0.00"
+          },
+          {
+            "name": "category_lift_usd",
+            "sourceColumn": "category_lift_usd",
+            "dataType": "double",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "+\"$\"#,0.00;-\"$\"#,0.00;\"$\"0.00"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Actual",
+            "expression": "IF(HASONEVALUE(Promotions[Promotion]), SUM('Weekly Sales'[actual_category_usd]))",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "description": "Recorded category sales in the selected weeks. Returns a value only for a single promotion."
+          },
+          {
+            "name": "Expected",
+            "expression": "IF(HASONEVALUE(Promotions[Promotion]), SUM('Weekly Sales'[expected_category_usd]))",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "description": "Estimated category sales based on comparable stores, scaled to the treated store’s pre-event sales. Returns a value only for a single promotion."
+          },
+          {
+            "name": "Weekly SKU Lift",
+            "expression": "IF(HASONEVALUE(Promotions[Promotion]), SUM('Weekly Sales'[sku_lift_usd]))",
+            "formatString": "+\"$\"#,0.00;-\"$\"#,0.00;\"$\"0.00",
+            "description": "Actual minus expected featured SKU sales in the selected weeks. Returns a value only for a single promotion."
+          },
+          {
+            "name": "Weekly Other Lift",
+            "expression": "IF(HASONEVALUE(Promotions[Promotion]), SUM('Weekly Sales'[other_lift_usd]))",
+            "formatString": "+\"$\"#,0.00;-\"$\"#,0.00;\"$\"0.00",
+            "description": "Actual minus expected sales of other category products in the selected weeks. Returns a value only for a single promotion."
+          },
+          {
+            "name": "Weekly Category Lift",
+            "expression": "IF(HASONEVALUE(Promotions[Promotion]), SUM('Weekly Sales'[category_lift_usd]))",
+            "formatString": "+\"$\"#,0.00;-\"$\"#,0.00;\"$\"0.00",
+            "description": "Actual minus expected total category sales in the selected weeks. Returns a value only for a single promotion."
+          },
+          {
+            "name": "Actual per Week",
+            "expression": "DIVIDE([Actual], DISTINCTCOUNT('Weekly Sales'[Week]))",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "description": "Actual category sales divided by the number of observed weeks for one promotion."
+          },
+          {
+            "name": "Expected per Week",
+            "expression": "DIVIDE([Expected], DISTINCTCOUNT('Weekly Sales'[Week]))",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "description": "Expected category sales divided by the number of observed weeks for one promotion."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Weekly Sales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvFolder & \"\\promotion_weekly.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"event_id\", type text}, {\"week\", Int64.Type}, {\"phase\", type text}, {\"actual_category_usd\", type number}, {\"expected_category_usd\", type number}, {\"sku_lift_usd\", type number}, {\"other_lift_usd\", type number}, {\"category_lift_usd\", type number}}, \"en-US\"),",
+                "    SortedPhase = Table.AddColumn(Typed, \"phase_order\", each if [phase] = \"Before\" then 1 else if [phase] = \"During\" then 2 else 3, Int64.Type)",
+                "in",
+                "    SortedPhase"
+              ]
+            }
+          }
+        ],
+        "description": "One row per observed promotion-week, including two baseline weeks, the display week and two following weeks."
+      }
+    ],
+    "relationships": [
+      {
+        "name": "2abe5956-361c-47a4-98e6-f5d55e86aca9",
+        "fromTable": "Weekly Sales",
+        "fromColumn": "Promotion Key",
+        "toTable": "Promotions",
+        "toColumn": "Promotion",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ]
+  }
+}
