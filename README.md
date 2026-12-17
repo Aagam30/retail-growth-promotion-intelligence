@@ -2,6 +2,18 @@
 
 This project uses grocery sales and promotion data to estimate whether a product display increased total category sales or shifted sales between products and weeks.
 
+## Dashboard previews
+
+These previews use the project's analyzed promotion data.
+
+### Promotion Scorecard
+
+![Promotion Scorecard showing 20 analyzed promotions, control stability counts, and event-level lift](docs/images/promotion-scorecard-preview.png)
+
+### Before, During & After
+
+![Before, During and After view comparing actual and expected category sales for one promotion](docs/images/before-during-after-preview.png)
+
 ## Run the project locally
 
 1. Download `transactions.rds`, `promotions.rds`, and `products.rda` from the [Complete Journey data directory](https://github.com/bradleyboehmke/completejourney/tree/master/data) and save them in `data/raw/`.
