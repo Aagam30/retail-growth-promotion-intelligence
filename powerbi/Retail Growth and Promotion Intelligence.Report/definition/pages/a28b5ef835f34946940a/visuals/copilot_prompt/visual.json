@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "copilot_prompt",
   "position": {
-    "x": 628,
-    "y": 115,
+    "x": 22,
+    "y": 675,
     "z": 0,
-    "width": 630,
-    "height": 72,
-    "tabOrder": 230628
+    "width": 1236,
+    "height": 34,
+    "tabOrder": 1350022
   },
   "visual": {
     "visualType": "textbox",
@@ -128,23 +128,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Ask Copilot about promotions",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "13pt",
-                      "color": "#15273B"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Open Copilot in the ribbon and ask “How many display-week gains were fully offset?”",
+                    "value": "Ask Copilot in the ribbon or use the Ask Promotions tab to explore the data.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#465E74"
+                      "fontSize": "11pt",
+                      "color": "#15273B"
                     }
                   }
                 ]

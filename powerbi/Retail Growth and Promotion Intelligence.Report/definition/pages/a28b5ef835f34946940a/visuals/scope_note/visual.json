@@ -3,11 +3,11 @@
   "name": "scope_note",
   "position": {
     "x": 23,
-    "y": 708,
+    "y": 716,
     "z": 0,
     "width": 1235,
     "height": 50,
-    "tabOrder": 1416023
+    "tabOrder": 1432023
   },
   "visual": {
     "visualType": "textbox",

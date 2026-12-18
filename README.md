@@ -4,7 +4,7 @@ This project uses grocery sales and promotion data to estimate whether a product
 
 ## Dashboard previews
 
-These previews use the project's analyzed promotion data.
+These previews use the project's analyzed promotion data and show the original dashboard layout.
 
 ### Promotion Scorecard
 
@@ -52,10 +52,13 @@ The script writes `data/processed/promotion_events.csv` with one row per event a
 
 Run `.\.venv\Scripts\python.exe build_powerbi_report.py` after generating the CSVs, then open `powerbi/Retail Growth and Promotion Intelligence.pbip` in Power BI Desktop. Select **Home → Refresh** to import the two CSVs on the first open, then save the project. The model uses the `CsvFolder` Power Query parameter. If you move the project, regenerate it before customizing the report, or set `CsvFolder` to the new `data/processed` location from **Transform data → Edit parameters**.
 
-- **Promotion Scorecard** has category and control-stability slicers, promotion counts, and a per-event table for SKU, rest-of-category, display-week, post-display, and net lift.
+- **Promotion Scorecard** has category and control-stability slicers, promotion counts, display-week gains, fully offset gains, and a per-event table for SKU, rest-of-category, display-week, post-display, and net lift.
 - **Before, During & After** uses a single-promotion slicer, an actual-versus-expected weekly trend, comparable per-week phase averages, and a weekly breakdown. The promotion key is `Store : SKU : Week`.
+- **Ask Promotions** provides the built-in natural-language Q&A visual for English questions on supported Power BI Desktop versions. Microsoft plans to retire this legacy feature in February 2027. [Q&A visual documentation](https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-q-and-a)
 
 After refresh, the model should have 20 promotions and 100 weekly observations. For promotion `429:1034686:34`, the display week lift should be **+$11.97**, the combined lift for the next two weeks **−$12.82**, and net category lift **−$0.85**.
+
+If Desktop has already saved a project and changed its model format to TMDL, generate a fresh copy with `.\.venv\Scripts\python.exe build_powerbi_report.py --output-dir data/powerbi-fresh` and open the project in that folder. Refresh it and confirm that the scorecard shows **13 display-week gains** and **5 gains fully offset** with all filters cleared.
 
 ## Ask about promotions with Power BI Copilot
 

@@ -19,6 +19,7 @@ INK, MUTED, PAPER = '#15273B', '#465E74', '#F0F4F8'
 BLUE, TEAL, RED, AMBER = '#1765C1', '#007C70', '#AF423C', '#80560B'
 WHITE, EDGE = '#FFFFFF', '#D9E4EF'
 SCORE, DETAIL = 'a28b5ef835f34946940a', 'b50bf6e677694c43a314'
+ASK = '99bd5f791bb84882adb2'
 
 
 def write(path, value):
@@ -107,10 +108,10 @@ def slicer(page, name, box, field, label, default=None):
     save_visual(page, result)
 
 
-def card(page, name, box, label, measure, accent):
+def card(page, name, box, label, measure, accent, font_size=30):
     save_visual(page, visual(page, name, 'card', box, {'Values': [binding('Promotions', measure, True)]},
                             title=label, objects={
-                                'labels': obj(color=color(accent), fontSize=lit(30)),
+                                'labels': obj(color=color(accent), fontSize=lit(font_size)),
                                 'categoryLabels': obj(show=lit(False)),
                             }))
 
@@ -307,8 +308,8 @@ def write_report():
         'type': 'SharedResources'}}, 'resourcePackages': [{'name': 'SharedResources', 'type': 'SharedResources',
                                                         'items': [{'name': 'CY25SU12', 'path': 'BaseThemes/CY25SU12.json', 'type': 'BaseTheme'}]}]})
     write(REPORT / 'definition/pages/pages.json', {**schema(DEFINITION + 'pagesMetadata/1.1.0'),
-                                                  'pageOrder': [SCORE, DETAIL], 'activePageName': SCORE})
-    for page, label in [(SCORE, 'Promotion Scorecard'), (DETAIL, 'Before, During & After')]:
+                                                  'pageOrder': [SCORE, DETAIL, ASK], 'activePageName': SCORE})
+    for page, label in [(SCORE, 'Promotion Scorecard'), (DETAIL, 'Before, During & After'), (ASK, 'Ask Promotions')]:
         write(REPORT / 'definition/pages' / page / 'page.json', {**schema(DEFINITION + 'page/2.1.0'),
             'name': page, 'displayName': label, 'displayOption': 'FitToPage', 'height': 770, 'width': 1280,
             'objects': {'background': obj(color=color(PAPER), transparency=lit(0))}})
@@ -316,16 +317,15 @@ def write_report():
     for page, title, subtitle in [
         (SCORE, 'Promotion Scorecard', 'Retail Growth & Promotion Intelligence  |  Cheese and Soft Drinks'),
         (DETAIL, 'Before, During & After', 'Category sales against a matched-store baseline  |  USD'),
+        (ASK, 'Ask Promotions', 'Explore promotion results using natural language'),
     ]:
         text(page, 'page_heading', (22, 15, 1236, 87), (title, 27, 'Segoe UI Semibold', WHITE),
              (subtitle, 12, 'Segoe UI', '#CFDFF0'), background=INK)
 
     slicer(SCORE, 'category_filter', (22, 115, 288, 72), 'Category', 'Category')
     slicer(SCORE, 'assessment_filter', (324, 115, 288, 72), 'Assessment', 'Control stability')
-    text(SCORE, 'copilot_prompt', (628, 115, 630, 72),
-         ('Ask Copilot about promotions', 13, 'Segoe UI Semibold', INK),
-         ('Open Copilot in the ribbon and ask “How many display-week gains were fully offset?”', 10, 'Segoe UI', MUTED),
-         background=WHITE)
+    card(SCORE, 'display_gains', (628, 115, 308, 72), 'Display-week gains', 'Events with Display Week Gain', TEAL, font_size=24)
+    card(SCORE, 'offset_gains', (950, 115, 308, 72), 'Gains fully offset', 'Display Gains Fully Offset', RED, font_size=24)
     for index, (title, name, fill) in enumerate([
         ('Promotions analyzed', 'Promotions Analyzed', BLUE), ('Positive across controls', 'Positive Events', TEAL),
         ('Negative across controls', 'Negative Events', RED), ('Sensitive to controls', 'Sensitive Events', AMBER),
@@ -335,8 +335,11 @@ def write_report():
     fields = [binding('Promotions', name) for name in ('Category', 'Store', 'Featured SKU', 'Display Week', 'Controls')]
     fields += [binding('Promotions', name, True) for name in ('Featured SKU Lift', 'Other Products Lift', 'Display Week Lift', 'After Lift')]
     fields += [net, binding('Promotions', 'Assessment')]
-    table(SCORE, 'event_scorecard', (22, 315, 1236, 382), 'Promotion lift by event · USD', fields, (net, 'Descending'))
-    text(SCORE, 'scope_note', (23, 708, 1235, 50),
+    table(SCORE, 'event_scorecard', (22, 315, 1236, 350), 'Promotion lift by event · USD', fields, (net, 'Descending'))
+    text(SCORE, 'copilot_prompt', (22, 675, 1236, 34),
+         ('Ask Copilot in the ribbon or use the Ask Promotions tab to explore the data.', 11, 'Segoe UI', INK),
+         background=WHITE)
+    text(SCORE, 'scope_note', (23, 716, 1235, 50),
          ('Net lift covers the display week and two weeks after. Event windows can overlap, so lifts are reported per event.',
           11, 'Segoe UI', MUTED),
          ('Control stability shows whether the lift direction held when a comparison store was removed.', 10, 'Segoe UI', MUTED))
@@ -358,11 +361,40 @@ def write_report():
          ('Before uses two observed baseline weeks. Expected sales are estimates, and other products may also have been on display.',
           11, 'Segoe UI', MUTED))
 
+    save_visual(ASK, visual(ASK, 'promotion_questions', 'qnaVisual', (22, 117, 830, 580),
+                            title='Ask a question about your data'))
+    text(ASK, 'question_examples', (866, 117, 392, 320),
+         ('Try these questions', 18, 'Segoe UI Semibold', INK),
+         ('Promotions analyzed by category', 13, 'Segoe UI', INK),
+         ('Display gains fully offset', 13, 'Segoe UI', INK),
+         ('Events with display week gain', 13, 'Segoe UI', INK),
+         ('Positive events by category', 13, 'Segoe UI', INK),
+         ('Net category lift by promotion', 13, 'Segoe UI', INK),
+         background=WHITE)
+    text(ASK, 'copilot_help', (866, 451, 392, 246),
+         ('Power BI Copilot', 18, 'Segoe UI Semibold', INK),
+         ('Use Copilot from the Home ribbon to ask follow-up questions or explain promotion results. '
+          'It requires access to a Copilot-enabled workspace.', 12, 'Segoe UI', MUTED),
+         ('The Q&A visual is available on supported Desktop versions. Microsoft plans to retire it in February 2027.',
+          11, 'Segoe UI', MUTED),
+         background=WHITE)
+    text(ASK, 'query_note', (22, 716, 1236, 41),
+         ('Compare dollar lifts by individual promotion because event windows may overlap. Use counts for overall results.',
+          11, 'Segoe UI', MUTED))
+
 
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--csv-folder', default=str(ROOT / 'data' / 'processed'),
                         help='Absolute path to the directory containing the promotion CSVs.')
+    parser.add_argument('--output-dir', type=Path, default=OUTPUT,
+                        help='Folder for the generated Power BI project.')
     args = parser.parse_args()
+    OUTPUT = args.output_dir.resolve()
+    REPORT = OUTPUT / f'{NAME}.Report'
+    MODEL = OUTPUT / f'{NAME}.SemanticModel'
+    if (MODEL / 'definition').is_dir():
+        parser.error('The destination contains a Desktop-saved TMDL model. Use --output-dir to generate a fresh project.')
     write_model(args.csv_folder)
     write_report()
+    print(f'Open {OUTPUT / (NAME + ".pbip")}')
