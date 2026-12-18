@@ -93,6 +93,26 @@ def text(page, name, box, *lines, background=None):
                             objects={'general': obj(paragraphs=paragraphs)}))
 
 
+def ai_button(page, name, box, label):
+    def state(**properties):
+        return {'properties': properties, 'selector': {'id': 'default'}}
+
+    result = visual(page, name, 'actionButton', box, background=None, objects={
+        'text': [*obj(show=lit(True)), state(text=lit(label), fontSize=lit(14),
+                 fontColor=color(WHITE), horizontalAlignment=lit('center'))],
+        'icon': obj(show=lit(False)),
+        'fill': [*obj(show=lit(True)), state(fillColor=color(BLUE))],
+        'outline': obj(show=lit(False)),
+        'shape': [*obj(tileShape=lit('rectangleRounded'), roundEdge=lit(8)),
+                  state(tileShape=lit('rectangleRounded'))],
+    })
+    result['visual']['visualContainerObjects']['visualLink'] = obj(
+        show=lit(True), type=lit('WebUrl'), webUrl=lit('http://127.0.0.1:8765/'),
+        tooltip=lit('Open the local Promotion AI chatbot'))
+    result['howCreated'] = 'InsertVisualButton'
+    save_visual(page, result)
+
+
 def slicer(page, name, box, field, label, default=None):
     projection = binding('Promotions', field)
     projection['active'] = True
@@ -337,7 +357,7 @@ def write_report():
     fields += [net, binding('Promotions', 'Assessment')]
     table(SCORE, 'event_scorecard', (22, 315, 1236, 350), 'Promotion lift by event · USD', fields, (net, 'Descending'))
     text(SCORE, 'copilot_prompt', (22, 675, 1236, 34),
-         ('Ask Copilot in the ribbon or use the Ask Promotions tab to explore the data.', 11, 'Segoe UI', INK),
+         ('Ask questions in natural language using the free local AI chatbot on the Ask Promotions tab.', 11, 'Segoe UI', INK),
          background=WHITE)
     text(SCORE, 'scope_note', (23, 716, 1235, 50),
          ('Net lift covers the display week and two weeks after. Event windows can overlap, so lifts are reported per event.',
@@ -361,22 +381,25 @@ def write_report():
          ('Before uses two observed baseline weeks. Expected sales are estimates, and other products may also have been on display.',
           11, 'Segoe UI', MUTED))
 
-    save_visual(ASK, visual(ASK, 'promotion_questions', 'qnaVisual', (22, 117, 830, 580),
-                            title='Ask a question about your data'))
-    text(ASK, 'question_examples', (866, 117, 392, 320),
+    text(ASK, 'ai_intro', (22, 117, 795, 198),
+         ('Promotion AI', 25, 'Segoe UI Semibold', INK),
+         ('Ask questions about sales growth, offset gains, category performance and individual promotions.', 15, 'Segoe UI', MUTED),
+         ('The local Qwen language model interprets your question. Python calculates results directly from the same CSVs used in this report.',
+          13, 'Segoe UI', MUTED), background=WHITE)
+    ai_button(ASK, 'promotion_questions', (22, 333, 360, 56), 'Open local AI chatbot')
+    text(ASK, 'question_examples', (835, 117, 423, 430),
          ('Try these questions', 18, 'Segoe UI Semibold', INK),
-         ('Promotions analyzed by category', 13, 'Segoe UI', INK),
-         ('Display gains fully offset', 13, 'Segoe UI', INK),
-         ('Events with display week gain', 13, 'Segoe UI', INK),
-         ('Positive events by category', 13, 'Segoe UI', INK),
-         ('Net category lift by promotion', 13, 'Segoe UI', INK),
+         ('How many promotions were analyzed by category?', 13, 'Segoe UI', INK),
+         ('How many display-week gains were fully offset?', 13, 'Segoe UI', INK),
+         ('Top 3 promotions by net category lift', 13, 'Segoe UI', INK),
+         ('Show weekly actual vs expected sales for 429:1034686:34', 13, 'Segoe UI', INK),
          background=WHITE)
-    text(ASK, 'copilot_help', (866, 451, 392, 246),
-         ('Power BI Copilot', 18, 'Segoe UI Semibold', INK),
-         ('Use Copilot from the Home ribbon to ask follow-up questions or explain promotion results. '
-          'It requires access to a Copilot-enabled workspace.', 12, 'Segoe UI', MUTED),
-         ('The Q&A visual is available on supported Desktop versions. Microsoft plans to retire it in February 2027.',
-          11, 'Segoe UI', MUTED),
+    text(ASK, 'copilot_help', (22, 407, 795, 238),
+         ('How to connect', 18, 'Segoe UI Semibold', INK),
+         ('1. Run Start Promotion AI.cmd in the project folder. The first launch downloads the free model.', 13, 'Segoe UI', MUTED),
+         ('2. Wait for the model to show Ready, then Ctrl+click Open local AI chatbot in Power BI Desktop.', 13, 'Segoe UI', MUTED),
+         ('3. The chatbot opens in your browser and answers from the project data.', 13, 'Segoe UI', MUTED),
+         ('http://127.0.0.1:8765/', 12, 'Segoe UI', BLUE),
          background=WHITE)
     text(ASK, 'query_note', (22, 716, 1236, 41),
          ('Compare dollar lifts by individual promotion because event windows may overlap. Use counts for overall results.',

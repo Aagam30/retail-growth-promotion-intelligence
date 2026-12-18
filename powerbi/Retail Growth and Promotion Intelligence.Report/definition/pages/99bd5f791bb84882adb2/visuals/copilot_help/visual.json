@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "copilot_help",
   "position": {
-    "x": 866,
-    "y": 451,
+    "x": 22,
+    "y": 407,
     "z": 0,
-    "width": 392,
-    "height": 246,
-    "tabOrder": 902866
+    "width": 795,
+    "height": 238,
+    "tabOrder": 814022
   },
   "visual": {
     "visualType": "textbox",
@@ -128,7 +128,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Power BI Copilot",
+                    "value": "How to connect",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "18pt",
@@ -140,10 +140,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Use Copilot from the Home ribbon to ask follow-up questions or explain promotion results. It requires access to a Copilot-enabled workspace.",
+                    "value": "1. Run Start Promotion AI.cmd in the project folder. The first launch downloads the free model.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
+                      "fontSize": "13pt",
                       "color": "#465E74"
                     }
                   }
@@ -152,11 +152,35 @@
               {
                 "textRuns": [
                   {
-                    "value": "The Q&A visual is available on supported Desktop versions. Microsoft plans to retire it in February 2027.",
+                    "value": "2. Wait for the model to show Ready, then Ctrl+click Open local AI chatbot in Power BI Desktop.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "11pt",
+                      "fontSize": "13pt",
                       "color": "#465E74"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "3. The chatbot opens in your browser and answers from the project data.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "13pt",
+                      "color": "#465E74"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "http://127.0.0.1:8765/",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "12pt",
+                      "color": "#1765C1"
                     }
                   }
                 ]

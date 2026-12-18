@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Promotions | Retail Growth</title>
+<style>
+  :root { color-scheme: light; font-family: 'Segoe UI', system-ui, sans-serif; color: #15273b; background: #f0f4f8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  header { background: #15273b; color: white; padding: 22px max(24px, calc((100vw - 1120px)/2)); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  header h1 { font-size: 23px; margin: 0 0 5px; font-weight: 650; }
+  header p { margin: 0; font-size: 13px; color: #cfdfef; }
+  #status { font-size: 13px; white-space: nowrap; display: flex; gap: 8px; align-items: center; }
+  #dot { height: 10px; width: 10px; border-radius: 50%; background: #f4bd63; display: inline-block; }
+  #dot.ready { background: #5ee1b7; }
+  main { max-width: 1120px; margin: 28px auto; padding: 0 22px 32px; display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 20px; }
+  aside, .chat { background: white; border: 1px solid #d9e4ef; border-radius: 12px; }
+  aside { align-self: start; padding: 19px; }
+  h2 { font-size: 16px; margin: 0 0 12px; }
+  aside p { color: #465e74; font-size: 13px; line-height: 1.5; }
+  .examples { display: grid; gap: 9px; }
+  button { font: inherit; cursor: pointer; }
+  .example { text-align: left; border: 1px solid #d9e4ef; color: #15273b; background: #f8fafc; border-radius: 7px; padding: 11px; font-size: 13px; line-height: 1.4; }
+  .example:hover { background: #e7f3fa; border-color: #98c1e5; }
+  .facts { margin-top: 22px; padding-top: 15px; border-top: 1px solid #d9e4ef; }
+  .metric { display: flex; justify-content: space-between; font-size: 13px; margin: 11px 0; }
+  .metric span { color: #465e74; }
+  .chat { min-height: 540px; display: flex; flex-direction: column; overflow: hidden; }
+  .chatheader { padding: 15px 20px; border-bottom: 1px solid #d9e4ef; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .chatheader h2 { margin: 0; }
+  #clear { border: none; background: transparent; color: #1765c1; font-size: 13px; }
+  #messages { padding: 20px; flex: 1; min-height: 330px; max-height: 70vh; overflow: auto; }
+  .message { max-width: 100%; padding: 14px 16px; line-height: 1.55; font-size: 14px; margin-bottom: 16px; border-radius: 9px; overflow-wrap: anywhere; }
+  .assistant { background: #f5f8fa; border: 1px solid #e2e9f1; }
+  .user { background: #1765c1; color: white; width: fit-content; max-width: 88%; margin-left: auto; }
+  .label { color: #007c70; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
+  .detail { color: #465e74; font-size: 12px; margin: 10px 0 0; }
+  .tablewrap { overflow-x: auto; margin-top: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; background: white; }
+  th { text-align: left; background: #15273b; color: white; white-space: nowrap; }
+  td, th { padding: 9px; border-bottom: 1px solid #d9e4ef; }
+  tbody tr:nth-child(even) { background: #eef4f8; }
+  form { display: flex; gap: 8px; padding: 15px; border-top: 1px solid #d9e4ef; }
+  input { flex: 1; min-width: 0; border: 1px solid #b9cadb; border-radius: 7px; padding: 12px; font: inherit; font-size: 14px; color: #15273b; }
+  input:focus { outline: 2px solid #98c1e5; outline-offset: 1px; }
+  #send { background: #1765c1; color: white; border: 0; border-radius: 7px; padding: 0 20px; font-weight: 600; }
+  button:disabled { opacity: .55; cursor: not-allowed; }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr; margin-top: 15px; } header { padding: 18px; flex-wrap: wrap; } .examples { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<header><div><h1>Retail Growth &amp; Promotion Intelligence</h1><p>Natural language analytics · Local GenAI companion for Power BI</p></div><div id="status"><span id="dot"></span><span id="statusText">Checking local model…</span></div></header>
+<main>
+  <aside>
+    <h2>Explore your promotions</h2>
+    <p>Ask a question about the same matched-store sales data used in the Power BI report.</p>
+    <div class="examples" id="examples">
+      <button class="example">How many promotions were analyzed by category?</button>
+      <button class="example">How many display-week gains were fully offset?</button>
+      <button class="example">Top 3 promotions by net category lift</button>
+      <button class="example">Show weekly actual vs expected sales for 429:1034686:34</button>
+      <button class="example">How many featured SKU gains came with declines in other products?</button>
+    </div>
+    <div class="facts"><h2>Data available</h2><div class="metric"><span>Promotions</span><strong id="promotions">—</strong></div><div class="metric"><span>Weekly observations</span><strong id="weeks">—</strong></div><p>Qwen2.5 runs on this computer. Answers are calculated directly from the CSV exports.</p></div>
+  </aside>
+  <section class="chat">
+    <div class="chatheader"><h2>Ask Promotions</h2><button id="clear">New conversation</button></div>
+    <div id="messages" aria-live="polite"></div>
+    <form id="form"><input id="question" placeholder="Ask about promotion performance…" aria-label="Your question" maxlength="1000" required autocomplete="off"><button id="send" type="submit" disabled>Ask</button></form>
+  </section>
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  let previous = null, ready = false, busy = false;
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+  function message(role, text) {
+    const box = element('div', undefined, 'message ' + role);
+    if (role === 'assistant') box.append(element('div', 'Promotion AI', 'label'));
+    box.append(element('div', text));
+    $('messages').append(box);
+    $('messages').scrollTop = $('messages').scrollHeight;
+    return box;
+  }
+  function reset() {
+    previous = null;
+    $('messages').replaceChildren();
+    message('assistant', 'Hi! Ask me about category growth, fully offset display gains, promotion rankings, or actual versus expected weekly sales.');
+  }
+  function controls() {
+    $('send').disabled = !ready || busy;
+    $('clear').disabled = busy;
+    document.querySelectorAll('.example').forEach(button => button.disabled = !ready || busy);
+  }
+  async function status() {
+    try {
+      const res = await fetch('/status');
+      const data = await res.json();
+      ready = data.ready;
+      $('dot').className = ready ? 'ready' : '';
+      $('statusText').textContent = ready ? data.model + ' · Ready' : data.message;
+      $('promotions').textContent = data.promotions;
+      $('weeks').textContent = data.weeks;
+    } catch (error) {
+      ready = false;
+      $('dot').className = '';
+      $('statusText').textContent = 'Local service unavailable';
+    }
+    controls();
+  }
+  function addTable(box, data) {
+    if (!data || !data.rows.length) return;
+    const table = element('table'), head = element('thead'), row = element('tr'), body = element('tbody');
+    data.columns.forEach(col => row.append(element('th', col)));
+    head.append(row);
+    data.rows.forEach(cells => {
+      const tr = element('tr');
+      cells.forEach(cell => tr.append(element('td', String(cell))));
+      body.append(tr);
+    });
+    table.append(head, body);
+    const wrap = element('div', undefined, 'tablewrap');
+    wrap.append(table);
+    box.append(wrap);
+  }
+  async function ask(question) {
+    if (!question || busy || !ready) return;
+    $('question').value = '';
+    busy = true; controls();
+    message('user', question);
+    const waiting = message('assistant', 'Understanding your question and calculating from the data…');
+    try {
+      const res = await fetch('/ask', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question, previous})});
+      const data = await res.json();
+      waiting.remove();
+      if (!res.ok) throw new Error(data.error || 'Could not answer the question.');
+      const box = message('assistant', data.answer);
+      addTable(box, data.table);
+      if (data.scope || data.source) box.append(element('div', [data.scope, data.source].filter(Boolean).join(' · '), 'detail'));
+      if (data.note) box.append(element('div', data.note, 'detail'));
+      previous = {question, plan: data.plan};
+    } catch (error) {
+      waiting.remove();
+      message('assistant', error.message);
+    } finally {
+      busy = false; controls();
+      $('messages').scrollTop = $('messages').scrollHeight;
+      $('question').focus();
+    }
+  }
+  $('form').addEventListener('submit', event => { event.preventDefault(); ask($('question').value.trim()); });
+  $('examples').addEventListener('click', event => { if (event.target.classList.contains('example')) ask(event.target.textContent); });
+  $('clear').addEventListener('click', reset);
+  reset(); status(); setInterval(status, 5000);
+</script>
+</body>
+</html>

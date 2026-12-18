@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "question_examples",
   "position": {
-    "x": 866,
+    "x": 835,
     "y": 117,
     "z": 0,
-    "width": 392,
-    "height": 320,
-    "tabOrder": 234866
+    "width": 423,
+    "height": 430,
+    "tabOrder": 234835
   },
   "visual": {
     "visualType": "textbox",
@@ -140,7 +140,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Promotions analyzed by category",
+                    "value": "How many promotions were analyzed by category?",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",
@@ -152,7 +152,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Display gains fully offset",
+                    "value": "How many display-week gains were fully offset?",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",
@@ -164,7 +164,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Events with display week gain",
+                    "value": "Top 3 promotions by net category lift",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",
@@ -176,19 +176,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Positive events by category",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "13pt",
-                      "color": "#15273B"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Net category lift by promotion",
+                    "value": "Show weekly actual vs expected sales for 429:1034686:34",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",
