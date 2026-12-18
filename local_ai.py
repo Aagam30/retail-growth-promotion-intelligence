@@ -64,6 +64,7 @@ Top 3 soft drinks promotions by net lift -> {"action":"rank","metric":"net","cat
 Show weekly sales for 429:1034686:34 -> {"action":"weekly","metric":"all","category":"all","event":"429:1034686:34","store":"","sku":"","week":"","direction":"highest","limit":5}
 Cheese mein kitne promotions analyze hue? -> {"action":"count","metric":"all","category":"CHEESE","event":"","store":"","sku":"","week":"","direction":"highest","limit":5}
 Kitne display-week gains poori tarah offset hue? -> {"action":"count","metric":"offset","category":"all","event":"","store":"","sku":"","week":"","direction":"highest","limit":5}
+How many featured SKU gains came with declines in other products? -> {"action":"count","metric":"substitution","category":"all","event":"","store":"","sku":"","week":"","direction":"highest","limit":5}
 '''
 
 
@@ -113,6 +114,12 @@ def model_request(question, previous):
     for key in ('event', 'store', 'sku', 'week'):
         if plan[key] and plan[key] not in question and plan[key] != previous_plan.get(key):
             plan[key] = ''
+    if (plan['action'] in ('count', 'breakdown', 'summary', 'list')
+            and re.search(r'\b(?:featured|sku)\b', question, re.IGNORECASE)
+            and re.search(r'\b(?:other products?|other items?|rest of (?:the )?category)\b', question, re.IGNORECASE)
+            and re.search(r'\b(?:gains?|increases?|growth)\b', question, re.IGNORECASE)
+            and re.search(r'\b(?:declines?|losses?|decreases?|drops?)\b', question, re.IGNORECASE)):
+        plan['metric'] = 'substitution'
     if plan['action'] in ('count', 'breakdown', 'summary', 'list') and plan['metric'] not in LIFT_FIELDS:
         if re.search(r'\b(?:by|per|each)\s+(?:product\s+)?categor(?:y|ies)\b', question, re.IGNORECASE):
             plan['action'] = 'breakdown'
